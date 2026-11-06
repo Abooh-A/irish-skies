@@ -1,6 +1,13 @@
 import requests # https://pypi.org/project/requests/ # https://requests.readthedocs.io/en/latest/user/quickstart/
 import sys
 
+def clean_value(data, unit=""):
+    if data is None:
+        return "Not Currently Available"
+    elif isinstance(data, str):
+        return data.strip() 
+    else:
+        return f"{data}{unit}"
 
 IRELAND_BOX = { # co-ordinates of bounding box around ireland #https://bboxfinder.com/#51.399206,-11.030273,55.441479,-5.295410
     "lamin":51.399206,
@@ -35,5 +42,15 @@ if aircraft_states is None:
     print("No aircraft found over Ireland")
     sys.exit()
 
-print(aircraft_states)
 
+for aircraft in aircraft_states:
+    print("----------------------------------")
+    print(f"{'Callsign:':<20} {clean_value(aircraft[1])}")
+    print(f"{'Origin country:':<20} {clean_value(aircraft[2])}") 
+    print(f"{'Latitude:':<20} {clean_value(aircraft[6])}")
+    print(f"{'Longitude:':<20} {clean_value(aircraft[5])}")
+    print(f"{'Barometric Altitude:' :<20} {clean_value(aircraft[7],'m')}") #barometric altitude chosen for now
+    print(f"{'On-ground:':<20} {clean_value(aircraft[8])}") 
+
+
+print("Number of Aircraft over Ireland: ", len(aircraft_states))
